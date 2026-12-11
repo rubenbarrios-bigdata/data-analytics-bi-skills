@@ -27,7 +27,7 @@ Al abrir una nueva ventana o sesión en este repositorio, el agente **DEBE SEGUI
 
 ---
 
-## 2. INVENTARIO COMPLETO DE LAS 9 SKILLS CONSTRUIDAS
+## 2. INVENTARIO COMPLETO DE LAS 10 SKILLS CONSTRUIDAS
 
 ```mermaid
 flowchart TD
@@ -49,6 +49,7 @@ flowchart TD
     subgraph BI_STORYTELLING["4. Business Intelligence y Visualización"]
         S3["3. bi-consulting-looker-studio<br/>(Talento Tech C2)"]
         S8["8. powerbi-developer-pbip<br/>(Retail Real Project)"]
+        S10["10. powerbi-enterprise-blueprints<br/>(Enterprise 2026 · 28 Rubros)"]
     end
 
     subgraph DEVOPS_FABRIC["5. CI/CD y Gobernanza Empresarial"]
@@ -59,6 +60,8 @@ flowchart TD
     S2 --> S4 --> S5
     S7 --> S8
     S8 --> S6
+    S8 -.-> S10
+    S10 --> S6
     S3 -.-> S8
     S9 -.-> S4
     S9 -.-> S8
@@ -241,5 +244,24 @@ flowchart TD
   - **Looker Studio (Data Studio):** Diseño de reportes con campos calculados, KPIs de marketing, combinación de fuentes (*Data Blending*), storytelling visual y publicación web.
   - **Power BI + Microsoft Copilot (IA):** Power Query, transformaciones, DAX, visualizaciones avanzadas, mapas geográficos, líneas de tendencia analíticas y uso de **Microsoft Copilot en Power BI** para crear reportes, generar medidas DAX y extraer insights con lenguaje natural.
   - **Tableau Public / Desktop:** Importación de datos, transformación de columnas, aplicación de filtros e interactividad, y construcción de dashboards con gráficos de barras, líneas y mapas interactivos.
+
+---
+
+### SKILL 10: `powerbi-enterprise-blueprints`
+* **Fuente Oficial:** Suite Propia de Arquitectura Enterprise Power BI 2026, PBIP (TMDL/PBIR) & Microsoft Fabric desarrollada bajo el estándar v2.1 con arquitectura **Hub & Spoke** (1 skill maestra + 28 blueprints sectoriales bajo demanda). Documentación ejecutiva completa: `docs/Guia_Enterprise_PowerBI_2026_28_Rubros.pdf`.
+* **Contenido Temático & Activos de Ingeniería:**
+  - **Prompt Maestro Genérico v2.1 (`SKILL.md`):**
+    - **Activación Modular por Alcance (Modos A / B / C):** Modo A (Power BI Desktop Local, omitiendo Fabric/CI-CD), Modo B (PBIP + Git Flow) y Modo C (Enterprise Microsoft Fabric con Direct Lake, Variable Libraries, `fabric-cicd` y Deployment Pipelines DEV → TEST → PROD).
+    - **Selector de Identidad Visual & Ilustración Temática Opcional en Etapa 0:** 4 estilos seleccionables por proyecto (**A: Light IBCS**, **B: Dark Executive**, **C: Gradiente Azul Océano/Turquesa WCAG**, **D: Brand Custom**) + pregunta obligatoria sobre ilustración temática del rubro incrustada en una única imagen de fondo `1920×1080` sin afectar el rendimiento.
+    - **Escala Tipográfica Mandatoria 1920×1080 (Piso Absoluto ≥ 11 pt):** Títulos de página 24–28 pt, KPI callout 32–42 pt, títulos de gráfico 15–17 pt, etiquetas/leyendas/slicers 12–13 pt y ejes ≥ 11 pt ("Óptimo a la Primera").
+    - **Estándar DAX & Fabric 2026:** DAX User-Defined Functions (`FUNCTION`), Calendar-Based Time Intelligence (4-4-5 Retail, Fiscal, Semana Cine Jue–Mié), Calculation Groups, Field Parameters, Window Functions (`OFFSET`/`WINDOW`), New Card con Trend Charts, New List Slicer, Thin Reports y Prep Data for AI.
+    - **Protocolo Anti-Amnesia (`PROJECT_STATE.md`) y Ejecución por Etapas 0 a 8:** Auditoría previa obligatoria (`STOP & WAIT`) antes de tocar archivos y validación secuencial con memoria persistente.
+  - **Escudo Integral de 20 Errores Críticos Silenciosos (`references/20_escudos_errores_silenciosos.md`):** Blindaje en 4 capas (Origen/Power Query, VertiPaq/TMDL, DAX/Formula Engine y UX/Seguridad/Fabric) incluyendo transición de contexto en iteradores, `USERELATIONSHIP` + `CROSSFILTER`, `KEEPFILTERS`, explosión de matriz con `+ 0`, medidas semi-aditivas, `Sort By Column` + `REMOVEFILTERS`, `SUMMARIZE`, `DateTime` oculto, `Fixed Decimal`, `UTF-8 sin BOM`, Direct Lake fallback y precedencia de RLS/Calculation Groups.
+  - **28 Blueprints Especializados por Industria (`references/rubros/01_*.md` a `28_*.md`):**
+    - 01 Retail Omnicanal · 02 E-commerce & Growth · 03 Finanzas & FP&A · 04 RRHH & People Analytics · 05 Supply Chain & Logística · 06 Ventas B2B & CRM · 07 SaaS & Suscripciones · 08 Manufactura & OEE · 09 Salud & Hospitales · 10 Banca, Seguros & Fintech · 11 Proyectos & PMO · 12 Inmobiliaria & Real Estate · 13 IT, Ciberseguridad & Cloud FinOps · 14 Agroindustria (AgTech) · 15 Energía, Oil & Gas · 16 Telecomunicaciones · 17 Educación & EdTech · 18 Turismo, Hotelería & Gastronomía · 19 Marketing Digital & Paid Media · 20 Deportes & Sports Analytics · 21 Cine, Medios & Streaming (OTT) · 22 Contact Center & CX · 23 Transporte, Movilidad & Flotas · 24 ESG & Huella de Carbono · 25 Sector Público, Gobierno & ONG · 26 Legal, Compliance & GRC · 27 Industria Farmacéutica & Pharma · 28 Minería & Recursos Naturales.
+  - **Kit de Activos Validados:**
+    - 3 Temas JSON WCAG listos para importar (`examples/Theme_Light_IBCS_WCAG.json`, `Theme_Dark_Executive_WCAG.json`, `Theme_OceanBlue_Turquoise_WCAG.json`).
+    - Script auditor automático de Etapa 7 (`scripts/audit_pbir_typography_and_tmdl.py`) que valida 0 archivos `.tmdl` con BOM y 0 propiedades `fontSize < 11` en JSON PBIR/Theme.
+
 
 

@@ -62,6 +62,13 @@ Este repositorio centraliza las habilidades técnicas, árboles de decisión ope
    - Análisis estadístico y exploratorio en **Lenguaje R** (vectores, dataframes, familia `apply`, histogramas y boxplots).
    - Dashboards en **Tableau** (mapas, barras, líneas), **Looker Studio** (*Data Blending* y KPIs de marketing), **Excel + IA** y **Power BI + Microsoft Copilot** para generación de medidas DAX e insights en lenguaje natural.
 
+10. **`powerbi-enterprise-blueprints`** (Arquitectura Enterprise Power BI 2026 · Estándar v2.1 · 28 Rubros):
+    - **Arquitectura Hub & Spoke**: Prompt Maestro Genérico v2.1 + **28 Blueprints especializados por industria** en `references/rubros/` (Retail, E-commerce, Finanzas, RRHH, Supply Chain, B2B, SaaS, Manufactura, Salud, Banca/Seguros, PMO, Real Estate, IT/FinOps, Agro, Energía/Oil&Gas, Telco, Educación, Turismo, Marketing/Paid Media, Deportes, Cine/OTT, Contact Center/CX, Transporte/Flotas, ESG, Gobierno/ONG, Legal/GRC, Pharma y Minería).
+    - **Activación Modular (Modos A / B / C)**: Se adapta automáticamente a Desktop Local, PBIP + Git o Microsoft Fabric Enterprise (Direct Lake, `fabric-cicd`, Deployment Pipelines).
+    - **Escudo de 20 Errores Críticos Silenciosos**: Prevención y auditoría de trampas de DAX, VertiPaq, Power Query, TMDL (`UTF-8 sin BOM`), Direct Lake y RLS.
+    - **Diseño UX/UI 1920×1080 "Óptimo a la Primera"**: Selector de 4 estilos visuales en Etapa 0 (Light IBCS, Dark Executive, Gradiente Azul Océano/Turquesa WCAG y Brand Custom), ilustración temática opcional en fondo único y escala tipográfica mandatoria **≥ 11 pt** con 3 `Theme.json` WCAG listos para importar y script auditor automático PBIR/TMDL (`scripts/audit_pbir_typography_and_tmdl.py`).
+    - **Guía Ejecutiva PDF**: Documentación completa compilada en [`docs/Guia_Enterprise_PowerBI_2026_28_Rubros.pdf`](./docs/Guia_Enterprise_PowerBI_2026_28_Rubros.pdf).
+
 ---
 
 ## ☁️ Stack Oficial de Google Cloud & Agent Development Kit (ADK)
@@ -84,10 +91,10 @@ Este repositorio integra y respalda también el stack oficial de **Google Cloud 
 
 ## 📂 Organización del Repositorio
 
-- `docs/`: Certificaciones oficiales, programas de estudio y evidencia de formación.
+- `docs/`: Certificaciones oficiales, programas de estudio, evidencia de formación y guía ejecutiva PDF de Power BI Enterprise 2026 (`Guia_Enterprise_PowerBI_2026_28_Rubros.pdf`).
 - `MASTER_SKILLS_MANIFEST.md`: Manifiesto técnico detallado y trazabilidad curricular.
 - `AGENTS.md` y `.agents/rules/gcp-safe-dry-run.md`: Reglas mandatorias de seguridad en Google Cloud (`--dry-run` y FinOps).
-- `skills/`: Habilidades VIP de carga inmediata (las **9 skills certificadas de Data & BI** + las **8 skills de Google Agents CLI ADK** + las **2 skills de GA4 API** + las **14 skills principales de Google Cloud**), sincronizadas 1 a 1 con `C:\Users\ismar\.gemini\config\skills\` y calibradas para que ninguna quede fuera del presupuesto de contexto (junto con las 36 del plugin `Data Agent Kit` y las 5 de `Google Cloud Developer`).
+- `skills/`: Habilidades VIP de carga inmediata (las **10 skills propias de Data & BI** + las **8 skills de Google Agents CLI ADK** + las **2 skills de GA4 API** + las **14 skills principales de Google Cloud** = **34 skills globales activas**), sincronizadas 1 a 1 con `C:\Users\ismar\.gemini\config\skills\` y calibradas para que ninguna quede fuera del presupuesto de contexto (junto con las 36 del plugin `Data Agent Kit` y las 5 de `Google Cloud Developer`).
 - `google-cloud-catalog/`: Respaldo completo de las **250 skills oficiales de Google**:
   - `google-cloud-catalog/cloud/`: Las **196 skills** completas de `google/skills/tree/main/skills/cloud`.
   - `google-cloud-catalog/data-agent-kit/`: Las **45 skills** completas del `Data Agent Kit` y Data Apps (`GoogleCloudPlatform/data-agent-kit-plugin`).
