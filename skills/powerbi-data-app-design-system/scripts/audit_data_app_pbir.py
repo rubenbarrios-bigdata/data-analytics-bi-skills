@@ -214,7 +214,11 @@ def audit_directory(target: Path, expect_transparent: bool, chassis_png: Path | 
                 "width": float(pos.get("width", 0)),
                 "height": float(pos.get("height", 0)),
             }
-            page_key = str(f.parent.parent.parent.name) if len(f.parents) >= 3 else "page"
+            if "visuals" in f.parts:
+                v_idx = f.parts.index("visuals")
+                page_key = f.parts[v_idx - 1] if v_idx > 0 else "page"
+            else:
+                page_key = f.parent.name
             page_visuals.setdefault(page_key, []).append({"name": vname, "type": vtype, "rect": rect, "rel": rel})
 
             # Out of bounds

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "matrix_heatmap_conditional_08",
+  "position": { "x": 304, "y": 178, "z": 1400, "height": 402, "width": 932, "tabOrder": 1400 },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "Dim_Categoria" } },
+                  "Property": "Categoria"
+                }
+              },
+              "queryRef": "Dim_Categoria.Categoria",
+              "nativeQueryRef": "Categoría"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "Dim_Calendario" } },
+                  "Property": "Mes_Corto"
+                }
+              },
+              "queryRef": "Dim_Calendario.Mes_Corto",
+              "nativeQueryRef": "Mes"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Medidas" } },
+                  "Property": "Venta Neta"
+                }
+              },
+              "queryRef": "_Medidas.Venta Neta",
+              "nativeQueryRef": "Venta Neta"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": { "expr": { "Literal": { "Value": "6L" } } },
+            "gridVertical": { "expr": { "Literal": { "Value": "true" } } },
+            "gridHorizontal": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } },
+            "stepped": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "11D" } } }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "text": { "expr": { "Literal": { "Value": "'Mapa de Calor Estacional: Categoría × Mes'" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "16D" } } }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "text": { "expr": { "Literal": { "Value": "'Aplicar formato condicional por escala monocromática del arquetipo'" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } }
+          }
+        }
+      ]
+    }
+  }
+}

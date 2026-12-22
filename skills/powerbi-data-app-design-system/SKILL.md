@@ -42,10 +42,12 @@ Por defecto, toda Data App se construye en **Modo Puro Nativo + DAX SVG** *(func
 
 ### Capa 1 — Chasis HD `1920×1080` + Mapa de Coordenadas Exactas (`generate_data_app_chassis.py`)
 - **Nunca dibujes tarjetas sueltas a mano ni calcules coordenadas `x, y, w, h` de memoria.**
+- **Adapta `--kpi-count` (`3`, `4`, `5` o `6`)** a la cantidad real de KPIs estratégicos del dataset (no inventes tarjetas vacías ni amontones 2 KPIs en 1 caja).
 - Ejecuta siempre:
   ```powershell
   python "C:\Users\ismar\.gemini\config\skills\powerbi-data-app-design-system\scripts\generate_data_app_chassis.py" `
     --archetype 02_tabsales_light `
+    --kpi-count 4 `
     --title "Dashboard Ejecutivo" `
     --subtitle "Resumen de rendimiento operativo y comercial" `
     --pages "Inicio,Detalle,Insights" `
@@ -58,13 +60,17 @@ Por defecto, toda Data App se construye en **Modo Puro Nativo + DAX SVG** *(func
 - **Regla de transparencia sobre chasis:** Todos los visuales PBIR colocados dentro de una tarjeta del chasis **DEBEN tener `background.show = false` (o `transparency: 100`) y `border.show = false`** para que el contenedor Bento del chasis brille limpiamente sin "doble caja".
 
 ### Capa 2 — Visuales Nativos 2026 *Golden Templates* (`examples/pbir_visuals/`)
-Antes de escribir cualquier `visual.json` en `.Report/definition/pages/.../visuals/`, consulta las plantillas reales pre-estilizadas en `examples/pbir_visuals/`:
+Antes de escribir cualquier `visual.json` en `.Report/definition/pages/.../visuals/`, consulta las **10 plantillas reales pre-estilizadas** en `examples/pbir_visuals/`:
 - `01_new_card_kpi_with_reference.json` — *New Card Visual* con ícono, callout `32–38 pt`, etiqueta de referencia Δ% YoY y sparkline.
 - `02_bar_chart_ranking_clean.json` — Barras horizontales ordenadas con etiqueta directa, eje X oculto, cero cuadrículas y resaltado focal.
 - `03_area_trend_clean.json` — Línea/Área con degradado suave, último valor destacado, cuadrículas sutiles y eje limpio.
-- `04_donut_kpi_center.json` — Anillo minimalista (máx. 3–4 categorías) con KPI total en el centro y leyenda alineada.
-- `05_matrix_heatmap_microsvg.json` — Matriz/Tabla ejecutiva con `rowPadding >= 6`, encabezados bold `13 pt`, formato condicional Heatmap y columnas `ImageUrl` para DAX SVG.
+- `04_donut_kpi_center.json` — Anillo minimalista (máx. 2–4 categorías) con KPI total en el centro y leyenda alineada.
+- `05_matrix_heatmap_microsvg.json` — Tabla ejecutiva con `rowPadding >= 6`, encabezados bold `13 pt` y columnas `ImageUrl` para DAX SVG.
 - `06_button_slicer_pills.json` — *Button Slicer* en pills redondeadas con estados Selected/Hover/Default claros.
+- `advanced/07_column_ibcs_variance.json` — Columnas comparativas IBCS (Actual en color primario vs Año Anterior/Meta en gris neutro).
+- `advanced/08_matrix_heatmap_conditional.json` — Matriz Heatmap 2D con escala monocromática y totales limpios.
+- `advanced/09_small_multiples_grid.json` — Cuadrícula *Small Multiples* 2×3 / 3×3 para comparar múltiples categorías sin espagueti.
+- `advanced/10_stacked_bar_100_clean.json` — Barras apiladas 100% monocromáticas con etiquetas directas (ideal para satisfacción, estados o mix).
 
 ### Capa 3 — Biblioteca DAX Micro-SVG (`references/dax_svg_components.md`)
 En toda tabla, matriz o tarjeta que requiera acabado de aplicación web, usa las medidas DAX SVG nativas (`DataCategory = "ImageUrl"`) documentadas en [dax_svg_components.md](./references/dax_svg_components.md):
@@ -86,8 +92,13 @@ Consulta la guía completa en [chart_selection_and_antipatterns.md](./references
    - Títulos grandes y Callouts KPI (`≥ 18 pt` o `≥ 14 pt bold`): ratio **≥ 3.0:1**.
    - **Prohibido:** texto gris claro sobre fondo blanco, texto oscuro sobre tarjetas dark, o texto blanco sobre tonos pastel/celeste claro.
 3. **Escala Tipográfica Piso ≥ 11 pt:** Ningún eje, leyenda, etiqueta, slicer o nota puede bajar de `11 pt` (Header `24–28 pt`, Callout KPI `32–40 pt`, Títulos de gráfico `15–17 pt`, Etiquetas/Leyendas/Slicers `12–13 pt`, Ejes `11–12 pt`).
-4. **Cero Ruido Visual en Gráficos:**
-   - **Títulos inteligentes:** usa **títulos en pregunta o *Action Titles*** (*"¿Estamos cumpliendo la meta mensual?"* o *"Tecnología lidera ventas (+18% YoY)"*). **PROHIBIDO** dejar títulos automáticos como *"Suma de Ventas por Mes"*.
+4. **Cero Ruido Visual, Adaptación por Cardinalidad y *Action Titles* Dinámicos:**
+   - **Adaptación estricta al perfil real del dato** (ver árbol completo en [chart_selection_and_antipatterns.md](./references/chart_selection_and_antipatterns.md)):
+     - *Cardinalidad:* `2–4` valores ➔ **Donut** | `5–10` valores ➔ **Barras horizontales** | `>10` valores ➔ **Top N + "Otros"** o **Tabla con Barra Inline DAX SVG**.
+     - *Profundidad temporal:* `≥ 6` períodos ➔ **Área / Sparkline** | `2–5` períodos ➔ **Columnas verticales** | `1` período ➔ **reemplaza tendencia por comparativa por segmento o Real vs Meta**.
+     - *Sin columna geográfica:* sustituye automáticamente cualquier slot de Mapa por **Scatter Plot** o **Matriz Heatmap**.
+   - **Ordenamiento inteligente obligatorio:** ordena siempre categorías por **métrica descendente** (nunca alfabético, salvo ejes temporales o rangos ordinales ordenados por columna numérica).
+   - **Títulos inteligentes (*Action Titles* dinámicos en DAX):** usa preguntas de negocio o medidas DAX que revelen el hallazgo real (ej. `"Tecnología lidera con $226K (+18.4% YoY)"`). **PROHIBIDO** dejar títulos automáticos como *"Suma de Ventas por Mes"*.
    - Si activas **Data Labels** en barras horizontales, **oculta el eje numérico redundante** y las líneas de cuadrícula.
    - **Prohibidos:** gráficos de torta con >3 categorías, gráficos 3D, tacómetros antiguos, barras verticales con etiquetas inclinadas a 45° y tablas crudas tipo hoja de cálculo sin formato condicional o Micro-SVG.
 5. **Interactividad Obligatoria de Data App:**

@@ -278,9 +278,10 @@ flowchart TD
     4. `04_teal_sidebar` (*TEAL Executive Sidebar* — RRHH, salud, educación, dirección)
     5. `05_hero_split` (*HERO Split Temático* — logística, transporte, flotas, agro, turismo)
     6. `06_obsidian_telemetry` (*OBSIDIAN Telemetry* — ventas globales/GIS, energía, minería, SOC)
-  - **Motor Generador de Chasis `1920×1080` + Coordenadas Sincronizadas (`scripts/generate_data_app_chassis.py`):** Genera fondos HD (`SVG ➔ PNG` vía Chrome/Edge headless o PyMuPDF) y exporta `layout_grid_<arquetipo>.json` con las coordenadas exactas `(x, y, width, height)` de cada slot visual.
+  - **Motor Generador de Chasis `1920×1080` + Coordenadas Sincronizadas (`scripts/generate_data_app_chassis.py`):** Genera fondos HD (`SVG ➔ PNG` vía Chrome/Edge headless o PyMuPDF) con **`--kpi-count` dinámico (`3..6`)** y exporta `layout_grid_<arquetipo>.json` con las coordenadas exactas `(x, y, width, height)` de cada slot visual.
   - **6 Temas Corporativos JSON WCAG 2.1 (`examples/themes/01_*.json` a `06_*.json`):** Contraste mínimo verificado entre `6.61:1` y `7.58:1`, piso tipográfico `>= 11 pt` y fondos transparentes sobre chasis.
-  - **6 Plantillas *Golden Visuals* PBIR (`examples/pbir_visuals/`):** *New Card*, barras ranking limpias sin eje redundante, área degradada, donut limpio, tabla Micro-SVG y *Button Slicer* en pills.
+  - **10 Plantillas *Golden Visuals* PBIR (`examples/pbir_visuals/` y `advanced/`):** *New Card*, barras ranking limpias sin eje redundante, área degradada, donut limpio, tabla Micro-SVG, *Button Slicer* en pills, **columnas comparativas IBCS**, **matriz Heatmap 2D**, **Small Multiples** y **barras apiladas 100%**.
+  - **Árbol de Decisión por Cardinalidad, *Action Titles* DAX y Ordenamiento Inteligente (`references/chart_selection_and_antipatterns.md`):** Adapta automáticamente visuales a la cardinalidad real (`2–4` Donut, `5–10` Barras, `>10` Top N/Tabla SVG), profundidad temporal y ausencia de geografía.
   - **Biblioteca DAX Micro-SVG 100% Nativa (`references/dax_svg_components.md`):** Status Pills (`Active / On Time / At Risk`), avatares circulares, barras de progreso inline, delta badges, bullet charts IBCS, sparklines 12M y barras KPI estilo ATLAS (`DataCategory = ImageUrl`).
   - **Auditor Matemático Pre-Entrega (`scripts/audit_data_app_pbir.py`):** Valida automáticamente contraste WCAG 2.1 (`>= 4.5:1` / `>= 3.0:1`), colisiones geométricas PBIR, desbordes fuera de `1920×1080`, títulos genéricos prohibidos, fuentes `>= 11 pt`, TMDL UTF-8 sin BOM y genera radiografía visual PNG (`audit_wireframe.png`).
 

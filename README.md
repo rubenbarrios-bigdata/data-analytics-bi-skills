@@ -71,8 +71,8 @@ Este repositorio centraliza las habilidades técnicas, árboles de decisión ope
 
 11. **`powerbi-data-app-design-system`** (Sistema de Diseño *Data App* para Power BI PBIP · 6 Arquetipos WCAG · "Óptimo a la Primera"):
     - **Director de Arte Proactivo**: la IA elige y propone automáticamente el mejor de **6 Arquetipos Data App** (`ATLAS Dark SaaS`, `TABSALES Clean Light`, `PLANNING IBCS Navy`, `TEAL Executive Sidebar`, `HERO Split Temático`, `OBSIDIAN Telemetry`), la paleta 60–30–10 y los gráficos óptimos (**100% Power BI Nativo + DAX SVG** por defecto; `HTML Content`/`Deneb` opcional).
-    - **Chasis HD `1920×1080` + Grilla Exacta (`scripts/generate_data_app_chassis.py`)**: renderiza fondos `SVG ➔ PNG` listos para Power BI y exporta `layout_grid.json` con coordenadas milimétricas para cada visual PBIR.
-    - **6 `Theme.json` WCAG + 6 *Golden Templates* PBIR + Biblioteca DAX Micro-SVG (`ImageUrl`)**: Status Pills (`Active / On Time / At Risk`), avatares circulares, barras inline, sparklines 12M, bullet charts IBCS y barras KPI.
+    - **Chasis HD `1920×1080` + Grilla Exacta (`scripts/generate_data_app_chassis.py`)**: renderiza fondos `SVG ➔ PNG` con **`--kpi-count` dinámico (`3..6`)** y exporta `layout_grid.json` con coordenadas milimétricas para cada visual PBIR.
+    - **6 `Theme.json` WCAG + 10 *Golden Templates* PBIR + Árbol por Cardinalidad + Biblioteca DAX Micro-SVG (`ImageUrl`)**: adapta automáticamente gráficos según cardinalidad y fechas reales, incluye IBCS, Heatmaps, Small Multiples, 100% Stacked, *Action Titles* DAX, Status Pills (`Active / On Time / At Risk`), avatares circulares, barras inline, sparklines 12M y bullet charts.
     - **Auditor Matemático Pre-Entrega (`scripts/audit_data_app_pbir.py`)**: valida contraste **WCAG 2.1**, cero colisiones PBIR, cero títulos genéricos, tipografía `>= 11 pt`, TMDL UTF-8 sin BOM y genera radiografía visual PNG antes de entregar.
 
 ---

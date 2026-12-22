@@ -21,6 +21,41 @@ La IA **elige automáticamente** el visual más efectivo según la naturaleza de
 
 ---
 
+## 1.5. Árbol de Decisión Automático por Perfil Real y Cardinalidad del Dato
+
+Un arquetipo nunca se aplica de forma rígida si los datos reales no acompañan. Antes de asignar un visual a cada slot del chasis, la IA evalúa automáticamente estas 5 reglas sobre el dataset real:
+
+| Dimensión del Dataset Real | Condición Detectada en Etapa 0 | Decisión Automática de Visual (Override Inteligente) |
+| :--- | :--- | :--- |
+| **Cardinalidad de Categoría** | `2 a 4` valores únicos | **Donut Chart** minimalista con KPI central y `%`. |
+| **Cardinalidad de Categoría** | `5 a 10` valores únicos | **Barras horizontales** ordenadas descendentemente (eje X oculto + etiquetas directas). |
+| **Cardinalidad de Categoría** | `> 10` valores únicos | **Top 8 / Top 10** en barras horizontales o **Tabla con Barra Inline DAX SVG** + buscador. *(Nunca Donut ni barras diminutas ilegibles).* |
+| **Profundidad Temporal** | `≥ 6` períodos (meses/semanas/días) | **Area Chart** suave + **Sparklines** en KPIs. |
+| **Profundidad Temporal** | `2 a 5` períodos | **Clustered Column Chart** vertical (con etiqueta directa). *(Evita líneas de 2 puntos sin forma).* |
+| **Profundidad Temporal** | `1` solo período (foto estática) | **Elimina el gráfico de tendencia** y usa el slot principal para **Real vs Meta (Bullet/IBCS)** o **Desglose por Segmento**. |
+| **Datos Geográficos** | Sin columna País / Estado / Ciudad válida | **Sustituye el slot de Mapa** por **Scatter Plot (2 métricas)** o **Matriz Heatmap 2D**. |
+| **Cantidad de KPIs Reales** | `3`, `4`, `5` o `6` KPIs con sentido de negocio | Ejecuta `generate_data_app_chassis.py --kpi-count <N>` para generar el número exacto de tarjetas KPI sin huecos vacíos. |
+
+### Reglas de Ordenamiento Inteligente y *Action Titles* Dinámicos en DAX
+1. **Ordenamiento:** Categorías siempre ordenadas por **valor descendente** (Top arriba/izquierda). Única excepción: ejes temporales (`Dim_Calendario`) o rangos ordinales (ej. `18–25`, `26–35`, `36–45`), ordenados siempre por su columna entera `Sort By Column`.
+2. **Formato compacto:** Valores `>= 1,000,000` en `M` (`$4.2M`), `>= 1,000` en `K` (`$226.4K`), ratios en `0.0%` o `0.0x` para que ningún KPI se corte con `...`.
+3. ***Action Title* Dinámico en DAX (plantilla lista para el gráfico principal):**
+```dax
+Title_Dinamico_TopCategoria =
+VAR _TopTabla = TOPN( 1, ALLSELECTED( Dim_Categoria[Categoria] ), [Venta Neta], DESC )
+VAR _TopNombre = MAXX( _TopTabla, Dim_Categoria[Categoria] )
+VAR _TopValor = MAXX( _TopTabla, [Venta Neta] )
+VAR _Participacion = DIVIDE( _TopValor, CALCULATE( [Venta Neta], ALLSELECTED( Dim_Categoria ) ) )
+RETURN
+IF(
+    NOT ISBLANK( _TopNombre ),
+    _TopNombre & " lidera con " & FORMAT( _TopValor, "$#,##0,.0K" ) & " (" & FORMAT( _Participacion, "0.0%" ) & " del total)",
+    "Rendimiento por Categoría"
+)
+```
+
+---
+
 ## 2. Los 12 Crímenes Visuales PROHIBIDOS (Bloqueados por la Skill)
 
 1. **Paleta Arcoíris por Defecto:** Prohibido asignar 6 colores chillones distintos a un gráfico de barras cuando todos representan la misma métrica.

@@ -28,7 +28,7 @@ ARCHETYPES = {
         "text_primary": "#F8FAFC",
         "text_muted": "#94A3B8",
         "accent": "#3B82F6",
-        "kpi_accents": ["#3B82F6", "#22C55E", "#F59E0B", "#8B5CF6"],
+        "kpi_accents": ["#3B82F6", "#22C55E", "#F59E0B", "#8B5CF6", "#06B6D4", "#EC4899"],
     },
     "02_tabsales_light": {
         "name": "TABSALES Clean Light SaaS",
@@ -110,7 +110,7 @@ def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
 
-def build_01_atlas_dark(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_01_atlas_dark(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["01_atlas_dark"]
     slots = []
     parts = [
@@ -146,14 +146,15 @@ def build_01_atlas_dark(title: str, subtitle: str, brand: str, pages: list[str],
     parts.append(f'<rect x="1552" y="28" width="340" height="48" rx="10" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>')
     slots.append(slot("header_slicer_date", "slicer_header", 1552, 28, 340, 48, 4, t["card_bg"], t["text_primary"], t["text_muted"]))
 
-    # Row 1: 4 KPI Bento cards with bottom colored bar
+    # Row 1: Dynamic KPI Bento cards (3..6) with bottom colored bar
+    n_kpi = max(3, min(6, kpi_count or 4))
     kpi_x0 = 276
-    kpi_gap = 20
-    kpi_w = (1892 - kpi_x0 - 3 * kpi_gap) // 4
+    kpi_gap = 18
+    kpi_w = (1892 - kpi_x0 - (n_kpi - 1) * kpi_gap) // n_kpi
     kpi_y, kpi_h = 108, 134
-    for i in range(4):
+    for i in range(n_kpi):
         kx = kpi_x0 + i * (kpi_w + kpi_gap)
-        ac = t["kpi_accents"][i]
+        ac = t["kpi_accents"][i % len(t["kpi_accents"])]
         parts.append(f'<rect x="{kx}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="14" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>')
         parts.append(f'<rect x="{kx + 20}" y="{kpi_y + kpi_h - 16}" width="{kpi_w - 40}" height="5" rx="2.5" fill="#1E293B"/>')
         parts.append(f'<rect x="{kx + 20}" y="{kpi_y + kpi_h - 16}" width="{int((kpi_w - 40)*0.62)}" height="5" rx="2.5" fill="{ac}"/>')
@@ -185,7 +186,7 @@ def build_01_atlas_dark(title: str, subtitle: str, brand: str, pages: list[str],
     return svg, slots
 
 
-def build_02_tabsales_light(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_02_tabsales_light(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["02_tabsales_light"]
     slots = []
     parts = [
@@ -223,11 +224,12 @@ def build_02_tabsales_light(title: str, subtitle: str, brand: str, pages: list[s
     parts.append(f'<text x="48" y="122" font-family="Segoe UI, sans-serif" font-size="26" font-weight="800" fill="{t["text_primary"]}">{esc(title)}</text>')
     parts.append(f'<text x="48" y="146" font-family="Segoe UI, sans-serif" font-size="13.5" fill="{t["text_muted"]}">{esc(subtitle)}</text>')
 
-    # Row 1: 4 Soft-gray KPI cards with sparkline room
-    x0, x1, gap = 48, 1872, 20
-    kw = (x1 - x0 - 3 * gap) // 4
+    # Row 1: Dynamic Soft-gray KPI cards (3..6) with sparkline room
+    n_kpi = max(3, min(6, kpi_count or 4))
+    x0, x1, gap = 48, 1872, 18
+    kw = (x1 - x0 - (n_kpi - 1) * gap) // n_kpi
     ky, kh = 166, 146
-    for i in range(4):
+    for i in range(n_kpi):
         kx = x0 + i * (kw + gap)
         parts.append(f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="{t["kpi_bg"]}" stroke="{t["card_border"]}" stroke-width="1.2"/>')
         slots.append(slot(f"kpi_0{i+1}", "kpi_card_sparkline", kx, ky, kw, kh, 12, t["kpi_bg"], t["text_primary"], t["text_muted"]))
@@ -253,7 +255,7 @@ def build_02_tabsales_light(title: str, subtitle: str, brand: str, pages: list[s
     return svg, slots
 
 
-def build_03_planning_ibcs_navy(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_03_planning_ibcs_navy(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["03_planning_ibcs_navy"]
     slots = []
     parts = [
@@ -276,11 +278,14 @@ def build_03_planning_ibcs_navy(title: str, subtitle: str, brand: str, pages: li
     parts.append(f'<text x="24" y="96" font-family="Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">{esc(title)}</text>')
     parts.append(f'<text x="24" y="122" font-family="Segoe UI, sans-serif" font-size="13" fill="#BAE6FD">{esc(subtitle)}</text>')
 
-    # 4 Embedded KPI tiles inside top-right Navy Banner
-    for i in range(4):
-        kx = 1044 + i * 214
-        parts.append(f'<rect x="{kx}" y="60" width="202" height="76" rx="8" fill="{t["banner_tile"]}" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>')
-        slots.append(slot(f"kpi_banner_0{i+1}", "kpi_card_dark", kx, 60, 202, 76, 6, t["banner_tile"], "#FFFFFF", "#BAE6FD"))
+    # Embedded KPI tiles inside top-right Navy Banner (3..5)
+    n_kpi = max(3, min(5, kpi_count or 4))
+    bx0, bx1, bgap = 1044, 1898, 12
+    bkw = (bx1 - bx0 - (n_kpi - 1) * bgap) // n_kpi
+    for i in range(n_kpi):
+        kx = bx0 + i * (bkw + bgap)
+        parts.append(f'<rect x="{kx}" y="60" width="{bkw}" height="76" rx="8" fill="{t["banner_tile"]}" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>')
+        slots.append(slot(f"kpi_banner_0{i+1}", "kpi_card_dark", kx, 60, bkw, 76, 6, t["banner_tile"], "#FFFFFF", "#BAE6FD"))
 
     # Left Filter Sidebar
     parts.append(f'<rect x="18" y="164" width="256" height="898" rx="12" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>')
@@ -304,7 +309,7 @@ def build_03_planning_ibcs_navy(title: str, subtitle: str, brand: str, pages: li
     return svg, slots
 
 
-def build_04_teal_sidebar(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_04_teal_sidebar(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["04_teal_sidebar"]
     slots = []
     parts = [
@@ -335,11 +340,12 @@ def build_04_teal_sidebar(title: str, subtitle: str, brand: str, pages: list[str
     parts.append('<text x="24" y="932" font-family="Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">Bajo</text>')
     parts.append('<text x="252" y="932" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">Alto</text>')
 
-    # Row 1: 6 KPI Cards with Sparkline
+    # Row 1: Dynamic KPI Cards (3..6) with Sparkline
+    n_kpi = max(3, min(6, kpi_count or 6))
     x0, x1, gap = 296, 1898, 16
-    kw = (x1 - x0 - 5 * gap) // 6
+    kw = (x1 - x0 - (n_kpi - 1) * gap) // n_kpi
     ky, kh = 20, 158
-    for i in range(6):
+    for i in range(n_kpi):
         kx = x0 + i * (kw + gap)
         parts.append(f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="12" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>')
         slots.append(slot(f"kpi_0{i+1}", "kpi_card_sparkline", kx, ky, kw, kh, 10, t["card_bg"], t["text_primary"], t["text_muted"]))
@@ -371,7 +377,7 @@ def build_04_teal_sidebar(title: str, subtitle: str, brand: str, pages: list[str
     return svg, slots
 
 
-def build_05_hero_split(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_05_hero_split(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["05_hero_split"]
     slots = []
     parts = [
@@ -398,11 +404,12 @@ def build_05_hero_split(title: str, subtitle: str, brand: str, pages: list[str],
     parts.append(f'<text x="276" y="64" font-family="Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">{esc(title)}</text>')
     parts.append(f'<text x="276" y="94" font-family="Segoe UI, sans-serif" font-size="14" fill="#BAE6FD">{esc(subtitle)}</text>')
 
-    # 3 Floating White KPI Cards overlapping Hero/Canvas boundary
+    # Floating White KPI Cards (3..4) overlapping Hero/Canvas boundary
+    n_kpi = max(3, min(4, kpi_count or 3))
     kx0, kgap = 276, 20
-    kw = (1488 - kx0 - 2 * kgap) // 3
+    kw = (1488 - kx0 - (n_kpi - 1) * kgap) // n_kpi
     ky, kh = 158, 148
-    for i in range(3):
+    for i in range(n_kpi):
         kx = kx0 + i * (kw + kgap)
         parts.append(f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#softShadow)"/>')
         slots.append(slot(f"kpi_float_0{i+1}", "kpi_card", kx, ky, kw, kh, 12, "#FFFFFF", t["text_primary"], t["text_muted"]))
@@ -432,7 +439,7 @@ def build_05_hero_split(title: str, subtitle: str, brand: str, pages: list[str],
     return svg, slots
 
 
-def build_06_obsidian_telemetry(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int) -> tuple[str, list[dict]]:
+def build_06_obsidian_telemetry(title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, kpi_count: int | None = None) -> tuple[str, list[dict]]:
     t = ARCHETYPES["06_obsidian_telemetry"]
     slots = []
     parts = [
@@ -530,9 +537,9 @@ def render_svg_to_png(svg_path: Path, png_path: Path) -> str:
     return "pymupdf"
 
 
-def generate_one(archetype: str, title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, out_dir: Path) -> None:
+def generate_one(archetype: str, title: str, subtitle: str, brand: str, pages: list[str], active_idx: int, out_dir: Path, kpi_count: int | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    svg_text, slots = BUILDERS[archetype](title, subtitle, brand, pages, active_idx)
+    svg_text, slots = BUILDERS[archetype](title, subtitle, brand, pages, active_idx, kpi_count)
     svg_path = out_dir / f"chassis_{archetype}.svg"
     png_path = out_dir / f"chassis_{archetype}.png"
     grid_path = out_dir / f"layout_grid_{archetype}.json"
@@ -562,6 +569,7 @@ def main() -> None:
     parser.add_argument("--brand", default="DATA APP")
     parser.add_argument("--pages", default="Inicio,Detalle,Insights,Reportes")
     parser.add_argument("--active-page", type=int, default=0)
+    parser.add_argument("--kpi-count", type=int, default=None, help="Número dinámico de tarjetas KPI (3 a 6)")
     parser.add_argument("--output-dir", default="./chassis_out")
     args = parser.parse_args()
 
@@ -578,9 +586,9 @@ def main() -> None:
             "06_obsidian_telemetry": ("Global Sales Telemetry", "Rendimiento geográfico de alto contraste por mercado", "GLOBAL BI", ["Overview", "Países", "Top SKU", "Tendencia"]),
         }
         for arch, (ti, su, br, pg) in defaults.items():
-            generate_one(arch, ti, su, br, pg, 0, out_dir)
+            generate_one(arch, ti, su, br, pg, 0, out_dir, args.kpi_count)
     else:
-        generate_one(args.archetype, args.title, args.subtitle, args.brand, pages, args.active_page, out_dir)
+        generate_one(args.archetype, args.title, args.subtitle, args.brand, pages, args.active_page, out_dir, args.kpi_count)
 
 
 if __name__ == "__main__":
