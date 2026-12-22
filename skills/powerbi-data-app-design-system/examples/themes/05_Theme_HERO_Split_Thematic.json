@@ -1,0 +1,68 @@
+{
+  "name": "05 HERO Split Thematic Data App WCAG (>=11pt)",
+  "dataColors": [
+    "#0284C7",
+    "#0B1B34",
+    "#0E5A7A",
+    "#D97706",
+    "#38BDF8",
+    "#64748B",
+    "#0369A1",
+    "#94A3B8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0284C7",
+  "good": "#15803D",
+  "neutral": "#B45309",
+  "bad": "#B91C1C",
+  "textClasses": {
+    "callout": { "fontSize": 32, "fontFace": "Segoe UI Bold", "color": "#0B1B34" },
+    "title": { "fontSize": 16, "fontFace": "Segoe UI Bold", "color": "#0B1B34" },
+    "header": { "fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#1E293B" },
+    "label": { "fontSize": 12, "fontFace": "Segoe UI", "color": "#334155" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#EEF2F6" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": false, "transparency": 100 }],
+        "border": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontSize": 16, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#0B1B34" } } }],
+        "subTitle": [{ "show": true, "fontSize": 12, "fontFamily": "Segoe UI", "fontColor": { "solid": { "color": "#475569" } } }],
+        "legend": [{ "show": true, "position": "TopLeft", "fontSize": 12, "labelColor": { "solid": { "color": "#334155" } } }],
+        "categoryAxis": [{ "fontSize": 11, "labelColor": { "solid": { "color": "#334155" } }, "titleFontSize": 12, "gridlineShow": false }],
+        "valueAxis": [{ "fontSize": 11, "labelColor": { "solid": { "color": "#475569" } }, "titleFontSize": 12, "gridlineColor": { "solid": { "color": "#E2E8F0" } } }],
+        "labels": [{ "show": true, "fontSize": 12, "color": { "solid": { "color": "#0F172A" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": true, "fontSize": 13, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#FFFFFF" } } }],
+        "items": [{ "fontSize": 12, "fontColor": { "solid": { "color": "#0F172A" } } }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontSize": 13, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#0B1B34" } } }],
+        "rowHeaders": [{ "fontSize": 12, "fontColor": { "solid": { "color": "#0F172A" } } }],
+        "values": [{ "fontSize": 12, "fontColor": { "solid": { "color": "#1E293B" } } }],
+        "total": [{ "fontSize": 13, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#0B1B34" } } }],
+        "grid": [{ "rowPadding": 6, "gridHorizontal": true, "gridHorizontalColor": { "solid": { "color": "#E2E8F0" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontSize": 13, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#0B1B34" } } }],
+        "values": [{ "fontSize": 12, "fontColor": { "solid": { "color": "#0F172A" } } }],
+        "total": [{ "fontSize": 13, "fontFamily": "Segoe UI Bold", "fontColor": { "solid": { "color": "#0B1B34" } } }],
+        "grid": [{ "rowPadding": 6, "gridHorizontal": true, "gridHorizontalColor": { "solid": { "color": "#E2E8F0" } } }]
+      }
+    }
+  }
+}

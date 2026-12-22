@@ -1,0 +1,14 @@
+==================== 2026-12-22T03:42:00.236269Z | 00000000-0000-0000-0000-000000000000 ====================
+==================== 2026-12-22T03:42:00.237343Z | c92d388f-f81b-49dc-b433-9879c37ff776 ====================
+03:42:00.237658 [info ]: Starting dbt LSP server
+03:42:00.237728 [info ]: Connecting to LSP client on port 8000
+03:42:00.253081 [info ]: Successfully connected to LSP client
+03:42:00.253122 [info ]: Creating LSP service...
+03:42:00.255450 [info ]: Creating LSP server...
+03:42:00.255478 [info ]: Starting LSP server...
+04:24:45.610013 [info ]: Loading ~/.dbt/profiles.yml
+04:24:45.831922 [info ]: Loading ~/.dbt/profiles.yml
+04:25:02.509767 [info ]: Loading ~/.dbt/profiles.yml
+04:26:03.006259 [info ]: Loading ~/.dbt/profiles.yml
+04:27:05.988259 [info ]: Loading ~/.dbt/profiles.yml
+04:29:29.751349 [info ]: Loading ~/.dbt/profiles.yml

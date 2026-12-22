@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "button_slicer_pills_01",
+  "position": { "x": 1556, "y": 32, "z": 3000, "height": 40, "width": 332, "tabOrder": 3000 },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "Dim_Calendario" } },
+                  "Property": "Anio"
+                }
+              },
+              "queryRef": "Dim_Calendario.Anio",
+              "nativeQueryRef": "Anio"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "rowCount": { "expr": { "Literal": { "Value": "1L" } } },
+            "columnCount": { "expr": { "Literal": { "Value": "4L" } } },
+            "cellPadding": { "expr": { "Literal": { "Value": "6L" } } }
+          }
+        }
+      ],
+      "shapeCustomRectangle": [
+        {
+          "properties": {
+            "tileShape": { "expr": { "Literal": { "Value": "'rectangleRoundedCorners'" } } },
+            "rectangleRoundedCurve": { "expr": { "Literal": { "Value": "12L" } } }
+          },
+          "selector": { "id": "default" }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } }
+          },
+          "selector": { "id": "default" }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}

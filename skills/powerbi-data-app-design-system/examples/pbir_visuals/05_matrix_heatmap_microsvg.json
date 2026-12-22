@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "table_microsvg_clean_01",
+  "position": { "x": 290, "y": 692, "z": 1800, "height": 350, "width": 1028, "tabOrder": 1800 },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Medidas" } },
+                  "Property": "SVG_Avatar_Iniciales"
+                }
+              },
+              "queryRef": "_Medidas.SVG_Avatar_Iniciales",
+              "nativeQueryRef": " "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "Dim_Cliente" } },
+                  "Property": "Nombre_Completo"
+                }
+              },
+              "queryRef": "Dim_Cliente.Nombre_Completo",
+              "nativeQueryRef": "Cliente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Medidas" } },
+                  "Property": "SVG_Barra_Inline"
+                }
+              },
+              "queryRef": "_Medidas.SVG_Barra_Inline",
+              "nativeQueryRef": "Volumen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Medidas" } },
+                  "Property": "SVG_Status_Pill"
+                }
+              },
+              "queryRef": "_Medidas.SVG_Status_Pill",
+              "nativeQueryRef": "Estado"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": { "expr": { "Literal": { "Value": "7L" } } },
+            "imageHeight": { "expr": { "Literal": { "Value": "28L" } } },
+            "gridVertical": { "expr": { "Literal": { "Value": "false" } } },
+            "gridHorizontal": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "13D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "12D" } } }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "text": { "expr": { "Literal": { "Value": "'Detalle Operativo y Estado Actual'" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "16D" } } }
+          }
+        }
+      ]
+    }
+  }
+}

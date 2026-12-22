@@ -27,7 +27,7 @@ Al abrir una nueva ventana o sesión en este repositorio, el agente **DEBE SEGUI
 
 ---
 
-## 2. INVENTARIO COMPLETO DE LAS 10 SKILLS CONSTRUIDAS
+## 2. INVENTARIO COMPLETO DE LAS 11 SKILLS CONSTRUIDAS
 
 ```mermaid
 flowchart TD
@@ -50,6 +50,7 @@ flowchart TD
         S3["3. bi-consulting-looker-studio<br/>(Talento Tech C2)"]
         S8["8. powerbi-developer-pbip<br/>(Retail Real Project)"]
         S10["10. powerbi-enterprise-blueprints<br/>(Enterprise 2026 · 28 Rubros)"]
+        S11["11. powerbi-data-app-design-system<br/>(Data App UI · 6 Arquetipos WCAG)"]
     end
 
     subgraph DEVOPS_FABRIC["5. CI/CD y Gobernanza Empresarial"]
@@ -61,6 +62,7 @@ flowchart TD
     S7 --> S8
     S8 --> S6
     S8 -.-> S10
+    S10 --> S11
     S10 --> S6
     S3 -.-> S8
     S9 -.-> S4
@@ -262,6 +264,26 @@ flowchart TD
   - **Kit de Activos Validados:**
     - 3 Temas JSON WCAG listos para importar (`examples/Theme_Light_IBCS_WCAG.json`, `Theme_Dark_Executive_WCAG.json`, `Theme_OceanBlue_Turquoise_WCAG.json`).
     - Script auditor automático de Etapa 7 (`scripts/audit_pbir_typography_and_tmdl.py`) que valida 0 archivos `.tmdl` con BOM y 0 propiedades `fontSize < 11` en JSON PBIR/Theme.
+
+---
+
+### SKILL 11: `powerbi-data-app-design-system`
+* **Fuente Oficial:** Sistema Propio de Dirección de Arte & Ingeniería Visual **Data App** para Power BI PBIP (Estándar 2026), diseñado a partir de 11 referentes visuales ejecutivos/SaaS para lograr dashboards visualmente impactantes desde la primera ejecución ("Cero Retrabajo"). Integrada automáticamente con Skill 10 (`powerbi-enterprise-blueprints`).
+* **Contenido Temático & Activos Ejecutables:**
+  - **Protocolo Director de Arte Proactivo (`SKILL.md`):** La IA elige y justifica automáticamente el mejor de los **6 Arquetipos Data App**, la paleta WCAG 60–30–10 y los gráficos óptimos (100% Power BI Nativo + DAX SVG por defecto; `HTML Content`/`Deneb` opcional), entregando una vista previa `1920×1080` PNG en Etapa 0 para aprobación en 1 paso.
+  - **6 Arquetipos Data App Oficiales (`references/6_arquetipos_data_app.md`):**
+    1. `01_atlas_dark` (*ATLAS Dark SaaS* — operaciones, inventario, IT, SaaS)
+    2. `02_tabsales_light` (*TABSALES Clean Light* — ventas, retail, e-commerce, CRM)
+    3. `03_planning_ibcs_navy` (*PLANNING IBCS Navy* — finanzas, FP&A, presupuesto)
+    4. `04_teal_sidebar` (*TEAL Executive Sidebar* — RRHH, salud, educación, dirección)
+    5. `05_hero_split` (*HERO Split Temático* — logística, transporte, flotas, agro, turismo)
+    6. `06_obsidian_telemetry` (*OBSIDIAN Telemetry* — ventas globales/GIS, energía, minería, SOC)
+  - **Motor Generador de Chasis `1920×1080` + Coordenadas Sincronizadas (`scripts/generate_data_app_chassis.py`):** Genera fondos HD (`SVG ➔ PNG` vía Chrome/Edge headless o PyMuPDF) y exporta `layout_grid_<arquetipo>.json` con las coordenadas exactas `(x, y, width, height)` de cada slot visual.
+  - **6 Temas Corporativos JSON WCAG 2.1 (`examples/themes/01_*.json` a `06_*.json`):** Contraste mínimo verificado entre `6.61:1` y `7.58:1`, piso tipográfico `>= 11 pt` y fondos transparentes sobre chasis.
+  - **6 Plantillas *Golden Visuals* PBIR (`examples/pbir_visuals/`):** *New Card*, barras ranking limpias sin eje redundante, área degradada, donut limpio, tabla Micro-SVG y *Button Slicer* en pills.
+  - **Biblioteca DAX Micro-SVG 100% Nativa (`references/dax_svg_components.md`):** Status Pills (`Active / On Time / At Risk`), avatares circulares, barras de progreso inline, delta badges, bullet charts IBCS, sparklines 12M y barras KPI estilo ATLAS (`DataCategory = ImageUrl`).
+  - **Auditor Matemático Pre-Entrega (`scripts/audit_data_app_pbir.py`):** Valida automáticamente contraste WCAG 2.1 (`>= 4.5:1` / `>= 3.0:1`), colisiones geométricas PBIR, desbordes fuera de `1920×1080`, títulos genéricos prohibidos, fuentes `>= 11 pt`, TMDL UTF-8 sin BOM y genera radiografía visual PNG (`audit_wireframe.png`).
+
 
 
 

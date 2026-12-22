@@ -69,6 +69,12 @@ Este repositorio centraliza las habilidades técnicas, árboles de decisión ope
     - **Diseño UX/UI 1920×1080 "Óptimo a la Primera"**: Selector de 4 estilos visuales en Etapa 0 (Light IBCS, Dark Executive, Gradiente Azul Océano/Turquesa WCAG y Brand Custom), ilustración temática opcional en fondo único y escala tipográfica mandatoria **≥ 11 pt** con 3 `Theme.json` WCAG listos para importar y script auditor automático PBIR/TMDL (`scripts/audit_pbir_typography_and_tmdl.py`).
     - **Guía Ejecutiva PDF**: Documentación completa compilada en [`docs/Guia_Enterprise_PowerBI_2026_28_Rubros.pdf`](./docs/Guia_Enterprise_PowerBI_2026_28_Rubros.pdf).
 
+11. **`powerbi-data-app-design-system`** (Sistema de Diseño *Data App* para Power BI PBIP · 6 Arquetipos WCAG · "Óptimo a la Primera"):
+    - **Director de Arte Proactivo**: la IA elige y propone automáticamente el mejor de **6 Arquetipos Data App** (`ATLAS Dark SaaS`, `TABSALES Clean Light`, `PLANNING IBCS Navy`, `TEAL Executive Sidebar`, `HERO Split Temático`, `OBSIDIAN Telemetry`), la paleta 60–30–10 y los gráficos óptimos (**100% Power BI Nativo + DAX SVG** por defecto; `HTML Content`/`Deneb` opcional).
+    - **Chasis HD `1920×1080` + Grilla Exacta (`scripts/generate_data_app_chassis.py`)**: renderiza fondos `SVG ➔ PNG` listos para Power BI y exporta `layout_grid.json` con coordenadas milimétricas para cada visual PBIR.
+    - **6 `Theme.json` WCAG + 6 *Golden Templates* PBIR + Biblioteca DAX Micro-SVG (`ImageUrl`)**: Status Pills (`Active / On Time / At Risk`), avatares circulares, barras inline, sparklines 12M, bullet charts IBCS y barras KPI.
+    - **Auditor Matemático Pre-Entrega (`scripts/audit_data_app_pbir.py`)**: valida contraste **WCAG 2.1**, cero colisiones PBIR, cero títulos genéricos, tipografía `>= 11 pt`, TMDL UTF-8 sin BOM y genera radiografía visual PNG antes de entregar.
+
 ---
 
 ## ☁️ Stack Oficial de Google Cloud & Agent Development Kit (ADK)
@@ -94,7 +100,7 @@ Este repositorio integra y respalda también el stack oficial de **Google Cloud 
 - `docs/`: Certificaciones oficiales, programas de estudio, evidencia de formación y guía ejecutiva PDF de Power BI Enterprise 2026 (`Guia_Enterprise_PowerBI_2026_28_Rubros.pdf`).
 - `MASTER_SKILLS_MANIFEST.md`: Manifiesto técnico detallado y trazabilidad curricular.
 - `AGENTS.md` y `.agents/rules/gcp-safe-dry-run.md`: Reglas mandatorias de seguridad en Google Cloud (`--dry-run` y FinOps).
-- `skills/`: Habilidades VIP de carga inmediata (las **10 skills propias de Data & BI** + las **8 skills de Google Agents CLI ADK** + las **2 skills de GA4 API** + las **14 skills principales de Google Cloud** = **34 skills globales activas**), sincronizadas 1 a 1 con `C:\Users\ismar\.gemini\config\skills\` y calibradas para que ninguna quede fuera del presupuesto de contexto (junto con las 36 del plugin `Data Agent Kit` y las 5 de `Google Cloud Developer`).
+- `skills/`: Habilidades VIP de carga inmediata (las **11 skills propias de Data & BI** + las **8 skills de Google Agents CLI ADK** + las **2 skills de GA4 API** + las **14 skills principales de Google Cloud** = **35 skills globales activas**), sincronizadas 1 a 1 con `C:\Users\ismar\.gemini\config\skills\` y calibradas para que ninguna quede fuera del presupuesto de contexto (junto con las 36 del plugin `Data Agent Kit` y las 5 de `Google Cloud Developer`).
 - `google-cloud-catalog/`: Respaldo completo de las **250 skills oficiales de Google**:
   - `google-cloud-catalog/cloud/`: Las **196 skills** completas de `google/skills/tree/main/skills/cloud`.
   - `google-cloud-catalog/data-agent-kit/`: Las **45 skills** completas del `Data Agent Kit` y Data Apps (`GoogleCloudPlatform/data-agent-kit-plugin`).

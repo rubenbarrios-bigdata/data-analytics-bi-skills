@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "kpi_card_01",
+  "position": { "x": 288, "y": 120, "z": 1000, "height": 110, "width": 365, "tabOrder": 1000 },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Medidas" } },
+                  "Property": "Venta Neta"
+                }
+              },
+              "queryRef": "_Medidas.Venta Neta",
+              "nativeQueryRef": "Venta Neta"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "34D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } },
+            "horizontalAlignment": { "expr": { "Literal": { "Value": "'left'" } } }
+          },
+          "selector": { "id": "default" }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "13D" } } },
+            "position": { "expr": { "Literal": { "Value": "'aboveValue'" } } }
+          },
+          "selector": { "id": "default" }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } },
+          "selector": { "id": "default" }
+        }
+      ],
+      "outline": [
+        {
+          "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } },
+          "selector": { "id": "default" }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}
